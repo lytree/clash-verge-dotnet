@@ -101,6 +101,12 @@ public sealed class MihomoMonitor : IHostedService, IAsyncDisposable
         {
             // 正常停止。
         }
+        catch (Exception ex)
+        {
+            // 关闭路径上的异常（例如内核恰好在响应途中被终止导致解析失败）不应把宿主一起拖垮：
+            // 这里只记录，不向上抛，否则 Host.StopAsync 会失败、进程以非零码退出。
+            _logger.LogWarning(ex, "停止内核监控时后台循环抛出异常（已忽略）");
+        }
         finally
         {
             _workers.Clear();

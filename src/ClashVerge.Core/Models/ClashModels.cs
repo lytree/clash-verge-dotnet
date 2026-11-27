@@ -159,8 +159,21 @@ public sealed class ConnectionsSnapshot
     /// <summary>累计上传字节。</summary>
     public long UploadTotal { get; set; }
 
-    /// <summary>当前连接列表。</summary>
-    public List<ConnectionItem> Connections { get; set; } = [];
+    /// <summary>
+    /// 当前连接列表。
+    /// <para>
+    /// 内核在退出/重载过程中会返回 <c>"connections": null</c>，而 <see cref="System.Text.Json"/> 会把显式 null
+    /// 直接写进属性、绕过初始化器。这里用 setter 归一化，避免调用方（监控循环、界面）拿到 null 抛
+    /// <see cref="NullReferenceException"/>。
+    /// </para>
+    /// </summary>
+    public List<ConnectionItem> Connections
+    {
+        get => _connections;
+        set => _connections = value ?? [];
+    }
+
+    private List<ConnectionItem> _connections = [];
 }
 
 /// <summary>实时流量采样（<c>/traffic</c> WebSocket）。</summary>

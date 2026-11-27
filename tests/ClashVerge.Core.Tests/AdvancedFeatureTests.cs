@@ -1,6 +1,7 @@
 using ClashVerge.Core.Configuration;
 using ClashVerge.Core.Infrastructure;
 using ClashVerge.Core.Models;
+using System.Text.Json;
 using TUnit.Assertions;
 using TUnit.Core;
 
@@ -248,5 +249,35 @@ public class DeepLinkParserTests
 
         await Assert.That(DeepLinkParser.TryParseArgs(["--silent", "clash://install-config?url=https%3A%2F%2Fb.com"], out var second)).IsTrue();
         await Assert.That(second.Url).IsEqualTo("https://b.com");
+    }
+}
+
+/// <summary>
+/// 连接快照反序列化：内核退出/重载时会返回 "connections": null，
+/// System.Text.Json 会把显式 null 直接写进属性、绕过初始化器，
+/// 若不归一化，监控循环与界面都会拿到 null 而抛 NullReferenceException。
+/// </summary>
+public class ConnectionsSnapshotTests
+{
+    [Test]
+    public async Task Deserialize_NullConnectionsBecomesEmptyList()
+    {
+        var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
+        var snapshot = JsonSerializer.Deserialize<ConnectionsSnapshot>(
+            """{"downloadTotal":1024,"uploadTotal":2048,"connections":null}""", options);
+
+        await Assert.That(snapshot).IsNotNull();
+        await Assert.That(snapshot!.Connections).IsNotNull();
+        await Assert.That(snapshot.Connections.Count).IsEqualTo(0);
+        await Assert.That(snapshot.DownloadTotal).IsEqualTo(1024L);
+    }
+
+    [Test]
+    public async Task Assign_NullBecomesEmptyList()
+    {
+        var snapshot = new ConnectionsSnapshot { Connections = null! };
+
+        await Assert.That(snapshot.Connections).IsNotNull();
+        await Assert.That(snapshot.Connections.Count).IsEqualTo(0);
     }
 }
