@@ -58,7 +58,7 @@ clash-verge-dotnet/
 │  │  ├─ Core/                         # MihomoProcess / MihomoService / MihomoMonitor /
 │  │  │                                # MihomoDownloader / ClashApiClient（REST + WS）
 │  │  ├─ Profiles/                     # ProfileManager、NodeLinkParser（分享链接转换）
-│  │  ├─ SystemIntegration/            # SystemProxyService、AutostartService、ProxyGuardService
+│  │  ├─ System/                       # SystemProxyService、AutostartService、ProxyGuardService
 │  │  ├─ Services/                     # WebDavClient、RuleMatcher、AppUpdateChecker
 │  │  ├─ Models/                       # 设置、订阅、Clash API 数据模型
 │  │  ├─ Infrastructure/               # AppPaths、JsonStore、DeepLinkParser、GitHubMirror
