@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    ClashVerge.Core — 与界面无关的内核能力库：
+      配置生成（YAML 深度合并）、订阅管理、mihomo 进程与 REST/WebSocket 客户端、
+      系统代理、开机自启、数据持久化。
+  -->
+  <PropertyGroup>
+    <RootNamespace>ClashVerge.Core</RootNamespace>
+    <AssemblyName>ClashVerge.Core</AssemblyName>
+    <!-- LibraryImport 生成的封送代码使用 unsafe 指针 -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="YamlDotNet" />
+    <PackageReference Include="Jint" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" />
+    <PackageReference Include="Microsoft.Extensions.Options" />
+  </ItemGroup>
+
+</Project>

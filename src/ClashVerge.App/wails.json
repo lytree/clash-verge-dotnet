@@ -1,0 +1,53 @@
+{
+  "$schema": "https://wails.net/schema/wails.json",
+  "name": "ClashVerge.Net",
+  "version": "0.1.0",
+  "author": {
+    "name": "ClashVerge.Net Contributors"
+  },
+  "description": "基于 Wails.Net（.NET 10）实现的 Clash / Mihomo 图形客户端，对齐 clash-verge-rev 的核心能力。",
+
+  "outputFilename": "ClashVerge.Net",
+  "assetDir": "frontend",
+
+  "frontend": {
+    "dir": "frontend",
+    "devServerUrl": "",
+    "installCommand": "echo '原生 HTML/CSS/JS，无需安装依赖'",
+    "buildCommand": "echo '原生 HTML/CSS/JS，无需构建'",
+    "outputDir": "."
+  },
+
+  "bindings": {
+    "outputDir": "frontend/wails"
+  },
+
+  "wailsJsDir": "frontend",
+
+  "bundle": {
+    "identifier": "net.clashverge.desktop",
+    "iconPath": "build",
+    "category": "Utility",
+    "shortDescription": "Clash Mihomo GUI",
+    "longDescription": "ClashVerge.Net 是 clash-verge-rev 的 .NET 实现：订阅管理、代理组切换、规则与连接查看、系统代理与托盘。",
+    "copyright": "Copyright © 2026 ClashVerge.Net",
+    "windows": {
+      "publisher": "ClashVerge.Net",
+      "webviewInstallMode": true
+    },
+    "linux": {
+      "maintainer": "ClashVerge.Net",
+      "debDependencies": [
+        "libwebkit2gtk-4.1-0",
+        "libgtk-3-0"
+      ],
+      "rpmDependencies": [
+        "webkit2gtk3",
+        "gtk3"
+      ]
+    }
+  },
+
+  "beforeBuildCommand": "echo '[hook] 开始构建 ClashVerge.Net'",
+  "afterBuildCommand": "echo '[hook] ClashVerge.Net 构建完成'"
+}

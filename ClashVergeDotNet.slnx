@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ClashVerge.Core/ClashVerge.Core.csproj" />
+    <Project Path="src/ClashVerge.App/ClashVerge.App.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ClashVerge.Core.Tests/ClashVerge.Core.Tests.csproj" />
+  </Folder>
+</Solution>

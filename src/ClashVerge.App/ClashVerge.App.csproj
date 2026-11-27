@@ -1,0 +1,51 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    ClashVerge.App — Wails.Net 桌面宿主。
+
+    统一 SDK 单包引用（ProjectReference 形式，仓库内开发）：
+    Wails.Net.Sdk 依据 TargetFramework 自动解析 Windows/Linux/Android 平台实现，
+    Program.cs 无需条件编译。
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <UseWindowsForms>true</UseWindowsForms>
+    <UseWPF>false</UseWPF>
+    <RootNamespace>ClashVerge.App</RootNamespace>
+    <AssemblyName>ClashVerge.Net</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon />
+    <SatelliteResourceLanguages>en;zh-Hans</SatelliteResourceLanguages>
+    <!--
+      WFO0003：WinForms 分析器要求把 DPI 设置从 app.manifest 移到项目属性。
+      本应用不使用 WinForms 界面（仅用 OpenFileDialog / System.Drawing 生成图标），
+      DPI 由 Wails 平台层与 WebView2 自行处理，清单中的 PerMonitorV2 必须保留。
+    -->
+    <NoWarn>$(NoWarn);WFO0003</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Wails.Net\src\Wails.Net.Sdk\Wails.Net.Sdk.csproj" />
+    <ProjectReference Include="..\..\..\Wails.Net\src\Wails.Net.Plugins.Window\Wails.Net.Plugins.Window.csproj" />
+    <ProjectReference Include="..\..\..\Wails.Net\src\Wails.Net.Plugins.Application\Wails.Net.Plugins.Application.csproj" />
+    <ProjectReference Include="..\..\..\Wails.Net\src\Wails.Net.Plugins.Tray\Wails.Net.Plugins.Tray.csproj" />
+    <ProjectReference Include="..\..\..\Wails.Net\src\Wails.Net.Plugins.Notification\Wails.Net.Plugins.Notification.csproj" />
+    <ProjectReference Include="..\ClashVerge.Core\ClashVerge.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="appsettings.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="wails.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="capabilities\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="frontend\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,38 @@
+<Project>
+
+  <!--
+    Directory.Packages.props — 集中包版本管理（CPM）
+
+    Wails.Net 系列通过 ProjectReference 从同级仓库源码引用，不走 NuGet，故此处只登记第三方依赖。
+  -->
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <CentrallyManagedPackageVersionEnabled>true</CentrallyManagedPackageVersionEnabled>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- YAML 解析与生成（mihomo 配置文件的读取、深度合并、序列化） -->
+    <PackageVersion Include="YamlDotNet" Version="16.3.0" />
+
+    <!-- 嵌入式 JS 引擎（订阅 Script 改写配置，对齐 clash-verge 的脚本能力） -->
+    <PackageVersion Include="Jint" Version="4.18.1" />
+
+    <!-- 通用宿主 / DI / 日志（Wails.Net 的 Host 接口约定） -->
+    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="10.0.15" />
+    <PackageVersion Include="Microsoft.Extensions.Hosting.Abstractions" Version="10.0.15" />
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="10.0.15" />
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.15" />
+    <PackageVersion Include="Microsoft.Extensions.Logging" Version="10.0.15" />
+    <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.15" />
+    <PackageVersion Include="Microsoft.Extensions.Options" Version="10.0.15" />
+    <PackageVersion Include="Microsoft.Extensions.Configuration" Version="10.0.15" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 测试框架：TUnit（Wails.Net 项目约定） -->
+    <PackageVersion Include="TUnit" Version="1.83.8" />
+    <PackageVersion Include="TUnit.Assertions" Version="1.83.8" />
+    <PackageVersion Include="TUnit.Engine" Version="1.83.8" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,9 @@
+{
+  "identifier": "default",
+  "description": "主窗口最小权限集：仅允许窗口只读查询与基础操作",
+  "windows": ["main"],
+  "platforms": ["windows"],
+  "permissions": [
+    "window:default"
+  ]
+}
